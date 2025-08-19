@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoostCV - Créez votre CV professionnel en quelques minutes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .fade-in { opacity: 0; animation: fadeIn 0.8s ease-in forwards; }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="bg-blue-600 text-white px-3 py-2 rounded-lg font-bold text-xl">
+                        BoostCV
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#modeles" class="text-gray-700 hover:text-blue-600 transition-colors">Modèles</a>
+                    <a href="#fonctionnalites" class="text-gray-700 hover:text-blue-600 transition-colors">Fonctionnalités</a>
+                    <a href="#tarifs" class="text-gray-700 hover:text-blue-600 transition-colors">Tarifs</a>
+                    <a href="#temoignages" class="text-gray-700 hover:text-blue-600 transition-colors">Témoignages</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="openLoginModal()" class="text-blue-600 hover:text-blue-800 font-medium">Connexion</button>
+                    <button onclick="openSignupModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">S'inscrire</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl font-bold mb-6 leading-tight">
+                        Créez un CV professionnel qui vous démarque
+                    </h1>
+                    <p class="text-xl mb-8 text-blue-100">
+                        Boostez vos chances de décrocher l'emploi de vos rêves avec nos modèles de CV professionnels et nos outils de création personnalisés.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="startCVCreation()" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors pulse-animation">
+                            Créer mon CV gratuitement
+                        </button>
+                        <button onclick="scrollToModels()" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-blue-600 transition-colors">
+                            Voir les modèles
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-6 text-blue-100">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-2">⭐</span>
+                            <span>4.9/5 (2,847 avis)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-2">👥</span>
+                            <span>+50,000 CV créés</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-white rounded-2xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="bg-gray-100 h-4 w-3/4 rounded mb-4"></div>
+                        <div class="bg-blue-600 h-6 w-1/2 rounded mb-6"></div>
+                        <div class="space-y-3">
+                            <div class="bg-gray-200 h-3 w-full rounded"></div>
+                            <div class="bg-gray-200 h-3 w-5/6 rounded"></div>
+                            <div class="bg-gray-200 h-3 w-4/5 rounded"></div>
+                        </div>
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <div class="bg-gray-100 h-16 rounded"></div>
+                            <div class="bg-gray-100 h-16 rounded"></div>
+                        </div>
+                        <div class="mt-4 text-center text-gray-600 font-medium">
+                            Aperçu de votre futur CV
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modèles de CV -->
+    <section id="modeles" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    Modèles de CV professionnels
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Découvrez nos modèles de CV créés par des experts RH. Choisissez celui qui correspond à votre secteur et personnalisez-le en quelques clics.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- CV Marketing -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-blue-500 to-purple-600 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Marketing
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded-full mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Marketing Digital</h3>
+                        <p class="text-gray-600 mb-4">Parfait pour les postes en marketing, communication et digital. Design moderne et professionnel.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.9 (234 utilisations)</span>
+                            <button onclick="previewCV('marketing')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Tech -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-600 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Tech
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Développeur</h3>
+                        <p class="text-gray-600 mb-4">Idéal pour développeurs, ingénieurs et métiers techniques. Met en valeur vos compétences.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.8 (189 utilisations)</span>
+                            <button onclick="previewCV('tech')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Finance -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-green-600 to-teal-500 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Finance
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Finance & Comptabilité</h3>
+                        <p class="text-gray-600 mb-4">Conçu pour les métiers de la finance, comptabilité et audit. Style classique et élégant.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.9 (156 utilisations)</span>
+                            <button onclick="previewCV('finance')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Commercial -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-orange-500 to-red-500 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Commercial
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Commercial & Vente</h3>
+                        <p class="text-gray-600 mb-4">Optimisé pour les commerciaux et vendeurs. Met l'accent sur vos résultats et performances.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.7 (203 utilisations)</span>
+                            <button onclick="previewCV('commercial')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Créatif -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-pink-500 to-purple-500 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Créatif
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Créatif & Design</h3>
+                        <p class="text-gray-600 mb-4">Pour les métiers créatifs : graphistes, designers, architectes. Design original et impactant.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.8 (167 utilisations)</span>
+                            <button onclick="previewCV('creatif')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Classique -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-br from-indigo-600 to-blue-600 h-48 p-6 text-white relative">
+                        <div class="absolute top-4 right-4 bg-white bg-opacity-20 px-2 py-1 rounded text-xs">
+                            Universel
+                        </div>
+                        <div class="mt-8">
+                            <div class="w-16 h-16 bg-white bg-opacity-30 rounded mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="bg-white bg-opacity-40 h-3 w-3/4 rounded"></div>
+                                <div class="bg-white bg-opacity-30 h-2 w-1/2 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CV Classique</h3>
+                        <p class="text-gray-600 mb-4">Modèle polyvalent adapté à tous les secteurs. Sobre, professionnel et efficace.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">⭐ 4.9 (312 utilisations)</span>
+                            <button onclick="previewCV('classique')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-16">
+                <button onclick="viewAllTemplates()" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    Voir tous les modèles (50+)
+                </button>
+                <p class="mt-4 text-gray-600">
+                    Tous nos modèles sont optimisés ATS et approuvés par des recruteurs
+                </p>
+            </div>
+
+            <!-- CV Exemple Complet -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Exemple de CV créé avec BoostCV</h3>
+                    <p class="text-gray-600">Voici un aperçu du rendu professionnel que vous obtiendrez</p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-xl mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-6">
+                                <span class="text-3xl font-bold">AM</span>
+                            </div>
+                            <div>
+                                <h1 class="text-3xl font-bold mb-2">Antoine Moreau</h1>
+                                <p class="text-xl text-blue-100 mb-2">Chef de Projet Digital Senior</p>
+                                <div class="flex flex-wrap gap-4 text-sm text-blue-100">
+                                    <span>📧 antoine.moreau@email.com</span>
+                                    <span>📱 +33 6 12 34 56 78</span>
+                                    <span>📍 Paris, France</span>
+                                    <span>💼 LinkedIn: /antoine-moreau</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Colonne principale -->
+                    <div class="md:col-span-2 space-y-6">
+                        <!-- Profil -->
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">PROFIL PROFESSIONNEL</h2>
+                            <p class="text-gray-700 leading-relaxed">
+                                Chef de projet digital passionné avec 8 ans d'expérience dans la transformation numérique. 
+                                Expert en gestion d'équipes agiles et en déploiement de solutions innovantes. 
+                                Reconnu pour ma capacité à livrer des projets complexes dans les délais et budgets impartis.
+                            </p>
+                        </div>
+
+                        <!-- Expérience -->
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-1">EXPÉRIENCE PROFESSIONNELLE</h2>
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-blue-600 pl-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-gray-800">Chef de Projet Digital Senior</h3>
+                                        <span class="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">2020 - Présent</span>
+                                    </div>
+                                    <p class="text-blue-600 font-medium mb-2">TechInnovate Solutions • Paris</p>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Management d'une équipe de 12 développeurs et designers</li>
+                                        <li>• Pilotage de 15+ projets digitaux (budget total : 2,5M€)</li>
+                                        <li>• Amélioration des processus agiles (+30% de productivité)</li>
+                                        <li>• Mise en place d'outils DevOps (CI/CD, monitoring)</li>
+                                        <li>• Satisfaction client : 98% (NPS moyen : 9.2/10)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-l-4 border-gray-400 pl-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-gray-800">Chef de Projet Web</h3>
+                                        <span class="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">2017 - 2020</span>
+                                    </div>
+                                    <p class="text-blue-600 font-medium mb-2">Digital Agency Pro • Lyon</p>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Gestion de projets e-commerce et sites corporate</li>
+                                        <li>• Coordination équipes techniques et créatives (8 personnes)</li>
+                                        <li>• Respect des délais : 95% des projets livrés à temps</li>
+                                        <li>• Formation et encadrement de 3 chefs de projet junior</li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-l-4 border-gray-400 pl-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-gray-800">Développeur Full Stack</h3>
+                                        <span class="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">2015 - 2017</span>
+                                    </div>
+                                    <p class="text-blue-600 font-medium mb-2">StartupTech • Remote</p>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Développement d'applications web (React, Node.js)</li>
+                                        <li>• Architecture et optimisation bases de données</li>
+                                        <li>• Participation à la levée de fonds (500K€)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formation -->
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-1">FORMATION</h2>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Master Management de Projets Digitaux</h3>
+                                        <p class="text-blue-600 text-sm">École Supérieure de Commerce de Paris</p>
+                                    </div>
+                                    <span class="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">2015</span>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Licence Informatique</h3>
+                                        <p class="text-blue-600 text-sm">Université Pierre et Marie Curie</p>
+                                    </div>
+                                    <span class="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">2013</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Compétences techniques -->
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">COMPÉTENCES TECHNIQUES</h2>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Gestion de projet</span>
+                                        <span class="text-sm text-gray-600">Expert</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full w-11/12"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Méthodes Agiles</span>
+                                        <span class="text-sm text-gray-600">Expert</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full w-10/12"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">JavaScript/React</span>
+                                        <span class="text-sm text-gray-600">Avancé</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full w-4/5"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">DevOps/CI-CD</span>
+                                        <span class="text-sm text-gray-600">Intermédiaire</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full w-3/5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Outils -->
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">OUTILS & LOGICIELS</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Jira</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Confluence</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Slack</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Figma</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Git</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Docker</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">AWS</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Google Analytics</span>
+                            </div>
+                        </div>
+
+                        <!-- Langues -->
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">LANGUES</h2>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-700">Français</span>
+                                    <span class="text-sm text-gray-600">Natif</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-700">Anglais</span>
+                                    <span class="text-sm text-gray-600">Courant (C1)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-700">Espagnol</span>
+                                    <span class="text-sm text-gray-600">Intermédiaire (B2)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Certifications -->
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">CERTIFICATIONS</h2>
+                            <div class="space-y-2 text-sm">
+                                <div>
+                                    <p class="font-medium text-gray-800">PMP® Certified</p>
+                                    <p class="text-gray-600">Project Management Institute</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Scrum Master Certified</p>
+                                    <p class="text-gray-600">Scrum Alliance</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">AWS Solutions Architect</p>
+                                    <p class="text-gray-600">Amazon Web Services</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Centres d'intérêt -->
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-800 mb-3 border-b-2 border-blue-600 pb-1">CENTRES D'INTÉRÊT</h2>
+                            <div class="space-y-1 text-sm text-gray-700">
+                                <p>🚴‍♂️ Cyclisme (Paris-Brest-Paris 2023)</p>
+                                <p>📚 Veille technologique</p>
+                                <p>🎸 Guitare (groupe amateur)</p>
+                                <p>🌱 Permaculture urbaine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center bg-gray-50 p-6 rounded-lg">
+                    <p class="text-gray-600 mb-4">
+                        <strong>Ce CV a été créé en moins de 10 minutes avec BoostCV</strong>
+                    </p>
+                    <button onclick="startCVCreation()" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Créer un CV comme celui-ci
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section id="fonctionnalites" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    Tout ce dont vous avez besoin pour réussir
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Une suite complète d'outils pour optimiser votre recherche d'emploi et maximiser vos chances de succès.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-blue-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">📄</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Création de CV</h3>
+                    <p class="text-gray-600 mb-4">Modèles professionnels personnalisables, exportation PDF, mise à jour facile.</p>
+                    <button onclick="showFeatureDetails('cv')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-green-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">✉️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Lettres de motivation</h3>
+                    <p class="text-gray-600 mb-4">Modèles adaptés par secteur, personnalisation automatique selon le poste.</p>
+                    <button onclick="showFeatureDetails('lettre')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-purple-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Suivi candidatures</h3>
+                    <p class="text-gray-600 mb-4">Tableau de bord complet, alertes automatiques, statistiques détaillées.</p>
+                    <button onclick="showFeatureDetails('suivi')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-orange-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Offres d'emploi</h3>
+                    <p class="text-gray-600 mb-4">Base de données actualisée, filtres avancés, sauvegarde des favoris.</p>
+                    <button onclick="showFeatureDetails('offres')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-red-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">🔒</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Sécurité RGPD</h3>
+                    <p class="text-gray-600 mb-4">Protection maximale de vos données, conformité réglementaire garantie.</p>
+                    <button onclick="showFeatureDetails('securite')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <span class="text-3xl">🎧</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Support expert</h3>
+                    <p class="text-gray-600 mb-4">Assistance personnalisée, FAQ complète, conseils de professionnels RH.</p>
+                    <button onclick="showFeatureDetails('support')" class="text-blue-600 font-medium hover:text-blue-800">En savoir plus →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    Tarifs transparents, sans surprise
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Choisissez la formule qui correspond à vos besoins
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-4">Gratuit</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-6">0€</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 1 CV basique</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 3 modèles</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Export PDF</li>
+                        <li class="flex items-center"><span class="text-gray-400 mr-2">✗</span> Lettres de motivation</li>
+                    </ul>
+                    <button onclick="selectPlan('gratuit')" class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                        Commencer gratuitement
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-xl p-8 border-2 border-blue-500 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+                        Le plus populaire
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Premium</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-2">19€</div>
+                    <div class="text-gray-500 mb-6">par mois</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> CV illimités</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 50+ modèles premium</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Lettres de motivation</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Suivi candidatures</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Support prioritaire</li>
+                    </ul>
+                    <button onclick="selectPlan('premium')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Choisir Premium
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-4">Professionnel</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-2">39€</div>
+                    <div class="text-gray-500 mb-6">par mois</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Tout Premium inclus</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Accès offres d'emploi</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Analyse de CV par IA</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Coaching personnalisé</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Support dédié</li>
+                    </ul>
+                    <button onclick="selectPlan('pro')" class="w-full bg-gray-800 text-white py-3 rounded-lg font-semibold hover:bg-gray-900 transition-colors">
+                        Choisir Pro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    Ils ont trouvé leur emploi grâce à BoostCV
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Marie Dubois</h4>
+                            <p class="text-gray-600">Marketing Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Grâce à BoostCV, j'ai créé un CV professionnel en 15 minutes. J'ai décroché 3 entretiens la première semaine !"
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                            J
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Julien Martin</h4>
+                            <p class="text-gray-600">Développeur Web</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "L'outil de suivi des candidatures m'a permis de rester organisé. Je recommande vivement !"
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                            S
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Sophie Laurent</h4>
+                            <p class="text-gray-600">Comptable</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Les modèles sont magnifiques et le support client est exceptionnel. Merci BoostCV !"
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-6">
+                Prêt à booster votre carrière ?
+            </h2>
+            <p class="text-xl mb-8 text-blue-100">
+                Rejoignez les milliers de professionnels qui ont déjà trouvé leur emploi idéal
+            </p>
+            <button onclick="startCVCreation()" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors pulse-animation">
+                Créer mon CV maintenant
+            </button>
+            <p class="mt-4 text-blue-200">
+                Essai gratuit • Sans engagement • Résultats garantis
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="bg-blue-600 text-white px-3 py-2 rounded-lg font-bold text-xl mb-4 inline-block">
+                        BoostCV
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Votre partenaire pour une recherche d'emploi réussie.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">📧</a>
+                        <a href="#" class="text-gray-400 hover:text-white">📱</a>
+                        <a href="#" class="text-gray-400 hover:text-white">💼</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Produit</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Créateur de CV</a></li>
+                        <li><a href="#" class="hover:text-white">Lettres de motivation</a></li>
+                        <li><a href="#" class="hover:text-white">Suivi candidatures</a></li>
+                        <li><a href="#" class="hover:text-white">Offres d'emploi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Légal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white">CGU</a></li>
+                        <li><a href="#" class="hover:text-white">RGPD</a></li>
+                        <li><a href="#" class="hover:text-white">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 BoostCV. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6">Connexion</h3>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Mot de passe</label>
+                    <input type="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Se connecter
+                </button>
+            </form>
+            <button onclick="closeLoginModal()" class="mt-4 text-gray-500 hover:text-gray-700">Fermer</button>
+        </div>
+    </div>
+
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6">Inscription gratuite</h3>
+            <form onsubmit="handleSignup(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Nom complet</label>
+                    <input type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Mot de passe</label>
+                    <input type="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Créer mon compte
+                </button>
+            </form>
+            <button onclick="closeSignupModal()" class="mt-4 text-gray-500 hover:text-gray-700">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Modal Aperçu CV -->
+    <div id="cvPreviewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-4xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="cvPreviewTitle" class="text-2xl font-bold">Aperçu du modèle</h3>
+                <button onclick="closeCVPreview()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="cvPreviewContent" class="mb-6">
+                <!-- Le contenu sera inséré dynamiquement -->
+            </div>
+            <div class="flex justify-center space-x-4">
+                <button onclick="useCVTemplate()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    Utiliser ce modèle
+                </button>
+                <button onclick="closeCVPreview()" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function openSignupModal() {
+            document.getElementById('signupModal').classList.remove('hidden');
+        }
+
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.add('hidden');
+        }
+
+        // Form handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Fonctionnalité de connexion - Version démo\nVous seriez redirigé vers votre tableau de bord.');
+            closeLoginModal();
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            alert('Inscription réussie ! Version démo\nVous seriez redirigé vers la création de votre premier CV.');
+            closeSignupModal();
+        }
+
+        // Action functions
+        function startCVCreation() {
+            alert('Redirection vers le créateur de CV - Version démo\nVous pourriez commencer à créer votre CV professionnel immédiatement.');
+        }
+
+        function scrollToModels() {
+            document.getElementById('modeles').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectPlan(plan) {
+            alert(`Plan ${plan} sélectionné - Version démo\nVous seriez redirigé vers le processus de paiement sécurisé.`);
+        }
+
+        function showFeatureDetails(feature) {
+            const details = {
+                cv: 'Créateur de CV avec plus de 50 modèles professionnels, personnalisation complète, export PDF haute qualité.',
+                lettre: 'Générateur de lettres de motivation avec modèles adaptés par secteur et personnalisation automatique.',
+                suivi: 'Tableau de bord complet pour suivre vos candidatures avec alertes et statistiques détaillées.',
+                offres: 'Accès à une base de données d\'offres d\'emploi actualisée avec filtres avancés.',
+                securite: 'Protection maximale de vos données personnelles, conformité RGPD garantie.',
+                support: 'Support client expert disponible par chat, email et téléphone.'
+            };
+            alert(details[feature] || 'Fonctionnalité en cours de développement.');
+        }
+
+        function viewAllTemplates() {
+            alert('Redirection vers la galerie complète - Version démo\nVous pourriez parcourir tous nos 50+ modèles de CV professionnels.');
+        }
+
+        // CV Preview functions
+        function previewCV(type) {
+            const cvTemplates = {
+                marketing: {
+                    title: 'CV Marketing Digital',
+                    content: `
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-8 rounded-lg">
+                            <div class="flex items-center mb-6">
+                                <div class="w-20 h-20 bg-white bg-opacity-30 rounded-full mr-6"></div>
+                                <div>
+                                    <h2 class="text-3xl font-bold">Sarah Marketing</h2>
+                                    <p class="text-xl">Responsable Marketing Digital</p>
+                                    <p class="text-blue-100">sarah.marketing@email.com • +33 6 12 34 56 78</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4">Expérience</h3>
+                                    <div class="space-y-4">
+                                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                                            <h4 class="font-semibold">Marketing Manager - TechCorp</h4>
+                                            <p class="text-sm">2021 - Présent</p>
+                                            <p class="text-sm mt-2">Gestion des campagnes digitales, +150% ROI</p>
+                                        </div>
+                                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                                            <h4 class="font-semibold">Chef de Projet Digital - StartupXYZ</h4>
+                                            <p class="text-sm">2019 - 2021</p>
+                                            <p class="text-sm mt-2">Développement stratégie social media</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4">Compétences</h3>
+                                    <div class="space-y-2">
+                                        <div class="bg-white bg-opacity-20 px-3 py-1 rounded">Google Ads</div>
+                                        <div class="bg-white bg-opacity-20 px-3 py-1 rounded">Facebook Ads</div>
+                                        <div class="bg-white bg-opacity-20 px-3 py-1 rounded">Analytics</div>
+                                        <div class="bg-white bg-opacity-20 px-3 py-1 rounded">SEO/SEM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                tech: {
+                    title: 'CV Développeur',
+                    content: `
+                        <div class="bg-gray-800 text-white p-8 rounded-lg">
+                            <div class="border-l-4 border-green-400 pl-6 mb-6">
+                                <h2 class="text-3xl font-bold">Alex Developer</h2>
+                                <p class="text-xl text-gray-300">Développeur Full Stack</p>
+                                <p class="text-gray-400">alex.dev@email.com • GitHub: /alexdev</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4 text-green-400">Projets</h3>
+                                    <div class="space-y-4">
+                                        <div class="border border-gray-600 p-4 rounded">
+                                            <h4 class="font-semibold">E-commerce Platform</h4>
+                                            <p class="text-sm text-gray-300">React, Node.js, MongoDB</p>
+                                            <p class="text-sm mt-2">Application complète avec paiement intégré</p>
+                                        </div>
+                                        <div class="border border-gray-600 p-4 rounded">
+                                            <h4 class="font-semibold">API REST</h4>
+                                            <p class="text-sm text-gray-300">Python, FastAPI, PostgreSQL</p>
+                                            <p class="text-sm mt-2">API haute performance pour mobile app</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4 text-green-400">Technologies</h3>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="bg-green-600 px-3 py-1 rounded text-center">JavaScript</div>
+                                        <div class="bg-blue-600 px-3 py-1 rounded text-center">React</div>
+                                        <div class="bg-green-700 px-3 py-1 rounded text-center">Node.js</div>
+                                        <div class="bg-yellow-600 px-3 py-1 rounded text-center">Python</div>
+                                        <div class="bg-blue-700 px-3 py-1 rounded text-center">Docker</div>
+                                        <div class="bg-orange-600 px-3 py-1 rounded text-center">AWS</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                finance: {
+                    title: 'CV Finance & Comptabilité',
+                    content: `
+                        <div class="bg-white border-2 border-green-600 p-8 rounded-lg">
+                            <div class="text-center mb-8 pb-6 border-b-2 border-green-600">
+                                <h2 class="text-3xl font-bold text-gray-800">Marie Comptable</h2>
+                                <p class="text-xl text-green-600">Expert-Comptable</p>
+                                <p class="text-gray-600">marie.comptable@email.com • +33 1 23 45 67 89</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4 text-green-600">Expérience Professionnelle</h3>
+                                    <div class="space-y-4">
+                                        <div class="border-l-4 border-green-600 pl-4">
+                                            <h4 class="font-semibold text-gray-800">Expert-Comptable Senior</h4>
+                                            <p class="text-sm text-gray-600">Cabinet Expertise Plus • 2020-Présent</p>
+                                            <ul class="text-sm mt-2 text-gray-700">
+                                                <li>• Gestion portefeuille 50+ clients</li>
+                                                <li>• Optimisation fiscale -15% impôts</li>
+                                                <li>• Audit et consolidation</li>
+                                            </ul>
+                                        </div>
+                                        <div class="border-l-4 border-green-600 pl-4">
+                                            <h4 class="font-semibold text-gray-800">Comptable</h4>
+                                            <p class="text-sm text-gray-600">Entreprise ABC • 2017-2020</p>
+                                            <ul class="text-sm mt-2 text-gray-700">
+                                                <li>• Tenue comptabilité générale</li>
+                                                <li>• Déclarations fiscales et sociales</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4 text-green-600">Compétences</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Sage</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full w-5/6"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Excel Avancé</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full w-full"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Fiscalité</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full w-5/6"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-xl font-semibold mb-4 mt-6 text-green-600">Formation</h3>
+                                    <div class="text-gray-700">
+                                        <p class="font-semibold">Master CCA</p>
+                                        <p class="text-sm">Université Paris Dauphine • 2017</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                commercial: {
+                    title: 'CV Commercial & Vente',
+                    content: `
+                        <div class="bg-gradient-to-br from-orange-500 to-red-500 text-white p-8 rounded-lg">
+                            <div class="flex items-center mb-8">
+                                <div class="w-24 h-24 bg-white bg-opacity-30 rounded-full mr-6 flex items-center justify-center">
+                                    <span class="text-3xl">👔</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold">Pierre Commercial</h2>
+                                    <p class="text-xl">Directeur Commercial</p>
+                                    <p class="text-orange-100">pierre.commercial@email.com • LinkedIn: /pierrecom</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4">Résultats Clés</h3>
+                                    <div class="space-y-4">
+                                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                                            <h4 class="font-semibold text-2xl">+250%</h4>
+                                            <p class="text-sm">Croissance CA en 3 ans</p>
+                                        </div>
+                                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                                            <h4 class="font-semibold text-2xl">15M€</h4>
+                                            <p class="text-sm">Chiffre d'affaires géré</p>
+                                        </div>
+                                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                                            <h4 class="font-semibold text-2xl">120%</h4>
+                                            <p class="text-sm">Objectifs atteints</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-4">Expérience</h3>
+                                    <div class="space-y-4">
+                                        <div class="border-l-4 border-white border-opacity-50 pl-4">
+                                            <h4 class="font-semibold">Directeur Commercial</h4>
+                                            <p class="text-sm text-orange-100">TechSales Pro • 2019-Présent</p>
+                                            <p class="text-sm mt-1">Management équipe 12 commerciaux</p>
+                                        </div>
+                                        <div class="border-l-4 border-white border-opacity-50 pl-4">
+                                            <h4 class="font-semibold">Commercial Senior</h4>
+                                            <p class="text-sm text-orange-100">SalesForce Inc • 2016-2019</p>
+                                            <p class="text-sm mt-1">Top performer 3 années consécutives</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                creatif: {
+                    title: 'CV Créatif & Design',
+                    content: `
+                        <div class="bg-gradient-to-br from-pink-500 to-purple-500 text-white p-8 rounded-lg">
+                            <div class="text-center mb-8">
+                                <div class="w-32 h-32 bg-white bg-opacity-30 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-4xl">🎨</span>
+                                </div>
+                                <h2 class="text-3xl font-bold">Luna Creative</h2>
+                                <p class="text-xl">Designer Graphique & UI/UX</p>
+                                <p class="text-pink-100">luna.creative@email.com • Behance: /lunacreative</p>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                                    <h3 class="font-semibold mb-3">Branding</h3>
+                                    <div class="space-y-2">
+                                        <div class="bg-white bg-opacity-30 h-8 rounded"></div>
+                                        <div class="bg-white bg-opacity-30 h-6 rounded"></div>
+                                        <div class="bg-white bg-opacity-30 h-4 rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                                    <h3 class="font-semibold mb-3">UI Design</h3>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="bg-white bg-opacity-30 h-8 rounded"></div>
+                                        <div class="bg-white bg-opacity-30 h-8 rounded"></div>
+                                        <div class="bg-white bg-opacity-30 h-6 rounded col-span-2"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                                    <h3 class="font-semibold mb-3">Print</h3>
+                                    <div class="space-y-2">
+                                        <div class="bg-white bg-opacity-30 h-10 rounded"></div>
+                                        <div class="bg-white bg-opacity-30 h-6 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8 text-center">
+                                <h3 class="text-xl font-semibold mb-4">Logiciels Maîtrisés</h3>
+                                <div class="flex justify-center space-x-4">
+                                    <span class="bg-white bg-opacity-30 px-3 py-1 rounded">Photoshop</span>
+                                    <span class="bg-white bg-opacity-30 px-3 py-1 rounded">Illustrator</span>
+                                    <span class="bg-white bg-opacity-30 px-3 py-1 rounded">Figma</span>
+                                    <span class="bg-white bg-opacity-30 px-3 py-1 rounded">InDesign</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                classique: {
+                    title: 'CV Classique',
+                    content: `
+                        <div class="bg-white border border-gray-300 p-8 rounded-lg">
+                            <div class="text-center mb-8 pb-6 border-b border-gray-300">
+                                <h2 class="text-3xl font-bold text-gray-800">Jean Professionnel</h2>
+                                <p class="text-xl text-blue-600">Manager Généraliste</p>
+                                <p class="text-gray-600">jean.professionnel@email.com • +33 1 23 45 67 89 • Paris, France</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b border-blue-600 pb-2">EXPÉRIENCE PROFESSIONNELLE</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Manager Opérationnel</h4>
+                                            <p class="text-sm text-gray-600 italic">Entreprise Leader • 2020 - Présent</p>
+                                            <ul class="text-sm mt-2 text-gray-700 list-disc list-inside">
+                                                <li>Management d'équipe de 15 personnes</li>
+                                                <li>Optimisation des processus (+20% efficacité)</li>
+                                                <li>Gestion budgétaire (2M€ annuel)</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Chef de Projet</h4>
+                                            <p class="text-sm text-gray-600 italic">Consulting Group • 2017 - 2020</p>
+                                            <ul class="text-sm mt-2 text-gray-700 list-disc list-inside">
+                                                <li>Conduite de projets transversaux</li>
+                                                <li>Coordination équipes multiculturelles</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b border-blue-600 pb-2">FORMATION</h3>
+                                    <div class="space-y-3 mb-6">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Master Management</h4>
+                                            <p class="text-sm text-gray-600">École de Commerce • 2017</p>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Licence Économie</h4>
+                                            <p class="text-sm text-gray-600">Université Sorbonne • 2015</p>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b border-blue-600 pb-2">COMPÉTENCES</h3>
+                                    <div class="space-y-2">
+                                        <div class="text-sm text-gray-700">
+                                            <span class="font-medium">Management :</span> Leadership, Coaching, Gestion d'équipe
+                                        </div>
+                                        <div class="text-sm text-gray-700">
+                                            <span class="font-medium">Gestion :</span> Budget, Planning, Reporting
+                                        </div>
+                                        <div class="text-sm text-gray-700">
+                                            <span class="font-medium">Langues :</span> Français (natif), Anglais (courant)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const template = cvTemplates[type];
+            if (template) {
+                document.getElementById('cvPreviewTitle').textContent = template.title;
+                document.getElementById('cvPreviewContent').innerHTML = template.content;
+                document.getElementById('cvPreviewModal').classList.remove('hidden');
+            }
+        }
+
+        function closeCVPreview() {
+            document.getElementById('cvPreviewModal').classList.add('hidden');
+        }
+
+        function useCVTemplate() {
+            alert('Redirection vers l\'éditeur - Version démo\nVous pourriez personnaliser ce modèle avec vos informations.');
+            closeCVPreview();
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            const cvPreviewModal = document.getElementById('cvPreviewModal');
+            
+            if (event.target === loginModal) {
+                closeLoginModal();
+            }
+            if (event.target === signupModal) {
+                closeSignupModal();
+            }
+            if (event.target === cvPreviewModal) {
+                closeCVPreview();
+            }
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971a3a15e4a5593a',t:'MTc1NTYxMjU0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
